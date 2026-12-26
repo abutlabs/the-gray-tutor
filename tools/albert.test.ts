@@ -90,7 +90,7 @@ test("lesson 0.1 meets Albert under the heading he links to; his other faces wai
   const intro = readFileSync(join(LESSONS, "00-start/01-what-you-will-build.md"), "utf8");
   assert.match(intro, /^### Meet Albert \{#albert\}$/m);
   assert.ok(intro.includes(`![${LOOKS.tongue}](./images/01-albert-tongue.svg)`), "0.1 shows the tongue");
-  // the roster of faces was cut (Aodh, 2026-10-30): the reader meets the rest on the blocks
+  // the roster of faces was cut (the maintainer, 2026-10-30): the reader meets the rest on the blocks
   for (const face of FACES.filter((f) => f !== "tongue")) {
     assert.ok(!intro.includes(`01-albert-${face}.svg`), `0.1 no longer lists ${face}`);
   }

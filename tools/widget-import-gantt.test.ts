@@ -265,7 +265,7 @@ test("the call order and the sources are the completed client's, where reference
   }
 });
 
-// The chart's dependencies are the Gray Paper's, not our implementation's (Aodh, 2026-10-31): §4.2's
+// The chart's dependencies are the Gray Paper's, not our implementation's (the maintainer, 2026-10-31): §4.2's
 // equation transitionfunctioncomposition, read straight from the paper's TeX, is the oracle for the
 // graph, the waves and the lines. Our code (BUILT, CALLS, the reference client) is checked against it
 // and never feeds it.

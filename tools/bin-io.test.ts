@@ -1,5 +1,5 @@
 // Every bin a lesson introduces deserves the three-tab view lesson 10.1 started (#87;
-// Aodh: "Every bin deserves the level of attention"): a ::: code-group before its first
+// the maintainer: "Every bin deserves the level of attention"): a ::: code-group before its first
 // Run showing *what goes in* (the input, every value real), *what it computes* (the
 // derived structures) and *what comes out* (terminal lines the verified output block
 // also shows). This file is the law and the ratchet: PENDING names the lessons not yet
@@ -61,7 +61,7 @@ test("every console tab repeats verified scoreboard lines, and its input names a
   }
 });
 
-/** Every run of a bin's script, not only a lesson's first (#87, Aodh 2026-10-31: "we agreed to add that
+/** Every run of a bin's script, not only a lesson's first (#87, the maintainer 2026-10-31: "we agreed to add that
  *  to every npm script + every scoreboard run"). A run whose commands include `npm run <bin script>`
  *  needs a three-tab group between the Run before it and itself. These runs don't have one yet; the
  *  list may only shrink. Keyed "lesson: the scripts it runs". */

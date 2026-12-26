@@ -133,7 +133,7 @@ it writes start `0b`, and so do ids or keys in a sentence that could read as dec
 (`0x12`). The names `bits` and `bytes` are the units': a widget never styles them itself. A cell's own colour says what it is for:
 amber is structure, whatever tells a decoder how to read what follows (a compact
 natural's marker, a length, a count, a tag); red (`--changed`) is what a tap changed; a
-plain 1 bit is copper. Diagrams in `tools/diagrams.ts` use the same colours. *Why:* Aodh read a dump's `10 00 00 00` as
+plain 1 bit is copper. Diagrams in `tools/diagrams.ts` use the same colours. *Why:* The maintainer read a dump's `10 00 00 00` as
 the bits `10000000`, beside a widget that only ever showed bits.
 
 ## Diagrams
@@ -157,7 +157,7 @@ a line says what its bits can hold (one byte: 0 to 255). What it shows
 is computed in a plain `.ts` module beside it, which a `tools/widget*.test.ts` checks
 against values the lesson's own code is checked against, as diagrams are. The prose must
 stand without it: VS Code's preview shows nothing there, and print.html only its first
-state. *Why:* a reader stuck on a step can poke at it until it clicks (Aodh, on 127 being
+state. *Why:* a reader stuck on a step can poke at it until it clicks (the maintainer, on 127 being
 `01111111`). A widget works on a phone: 375 px wide with no sideways scroll, nothing
 behind a hover, buttons at least 32 px. Concept widgets teach a Gray Paper idea, not the
 code: a lesson opens with its code folded, and a reader can learn Parts 2 to 19 on a phone
@@ -194,7 +194,7 @@ it, and one who can't read it can't follow the rule.
 ## The Gray Paper's own words
 
 The tutorial quotes the whole Gray Paper, word for word, each piece once, where it
-teaches that piece. *Why:* Aodh's M1 interview (2026-11-05) was held with the paper open,
+teaches that piece. *Why:* The maintainer's M1 interview (2026-11-05) was held with the paper open,
 and a reader who has only met our words can't find their way in its. Never type a quote:
 place a block and let the paper's tex fill it.
 
@@ -249,7 +249,7 @@ it). `npm test` checks the last two against the code, so they stay true.
 yourself*: which sections of the 0.8.0 paper to open; a table of the paper's names beside
 ours and the vectors' field names; the Part's one defining equation quoted in plain LaTeX
 (the paper's macros spelled out, checked against the tex in `submodules/graypaper`); and
-"Read it aloud", the equation in English, symbol by symbol. *Why:* Aodh's M1 interview
+"Read it aloud", the equation in English, symbol by symbol. *Why:* The maintainer's M1 interview
 (2026-11-05) was held with the Gray Paper open, and the tutorial had taught him our names
 and never the paper's page. A reader must be able to open the paper at the right section
 and read its line without us.
@@ -334,10 +334,10 @@ opened τ's four bytes reads the paper's formula as a description of something t
    never silly ones, and move the right answer around. A question may only use what this
    lesson or an earlier one taught. Never make the task decoding hex or bits in your head
    ("bitfield `05 01`: which cores?"): ask the rule behind it instead (which core is the
-   lowest bit). Values may appear; working them out isn't the point (Aodh, 2026-11-02).
+   lowest bit). Values may appear; working them out isn't the point (the maintainer, 2026-11-02).
    `tools/checks.test.ts` checks the shape. *Why:* a
    reader who can explain the idea back has it; one who can't finds out here, not three
-   lessons later (Aodh, on what `hexdump … 48` meant).
+   lessons later (the maintainer, on what `hexdump … 48` meant).
 6. **What you have**, the last section: what works now and which vectors pass (on the
    scoreboard, where a milestone ran it), then one sentence on why the next lesson comes
    next, then the link to it.
@@ -350,7 +350,7 @@ guarantors; on the chain, by every validator, your client included). A part's pa
 with that picture for the whole part, as *The big picture*, with a code-drawn diagram
 where the thing is a shape, a familiar comparison for a reader who has built web services
 (the appendix `lessons/what-runs-where.md` is the shared map), and the full lifecycle on
-one example before the pools, queues and tables that hold it. *Why:* Aodh's M1 interview
+one example before the pools, queues and tables that hold it. *Why:* The maintainer's M1 interview
 (2026-11-05) failed on "what is an authorizer": Part 13 had said a hash and a pool, and
 never that an authorizer is code plus settings run by the guarantors, nor that the chain
 only ever checks the hash. Being able to say what a thing is and who runs it where is the
@@ -407,7 +407,7 @@ teaching. What we take from it, each with its reason. "Checked" means a test enf
   test checks) get a small `text` block, one line per part: the part's bytes, then what
   it is, its type and its width ("`01 00 00 00`  slot 1 as a u32: 4 bytes"), and the total
   when it adds up ("4 + 8 = 12 bytes"). *Why:* a reader on a phone skips the TypeScript,
-  and `2a 00 00 00 07 00 00 00 00 00 00 00` with no breakdown is a wall (Aodh, on 2.5).
+  and `2a 00 00 00 07 00 00 00 00 00 00 00` with no breakdown is a wall (the maintainer, on 2.5).
 - **Read the red together.** When a test fails on purpose, show the failure and point at
   the line to read: which test, expected, actual. *Why:* reading errors is a skill to teach,
   not to assume.
@@ -421,7 +421,7 @@ teaching. What we take from it, each with its reason. "Checked" means a test enf
   to the code, no Run between them. Where the Run is red for another reason too (a vector
   the new code fixes), keep it, drop the import error from its output, and say in a clause
   which failure it was (checked). *Why:* a red that teaches nothing, shown again and again,
-  is noise (Aodh).
+  is noise (the maintainer).
 - **Tests show their steps.** In a test, every value the code under test produces gets a
   `const` with a name and a type (`const hex: string = toHex(encode(u16, 4807));`), and an
   assertion compares names with expected values (`assert.equal(hex, "0xc712");`). An
