@@ -48,7 +48,7 @@ const fixed = (c: number, s: number, u: Units): Row => () => cost(c, s, u);
 const simple: Row = ({ p }) => cost(1, p(1, 2), ALU);
 const simple32: Row = ({ p }) => cost(2, p(2, 3), ALU);
 const trivial = fixed(1, 1, ALU);
-const trivial2 = fixed(2, 1, ALU);
+const trivial2 = fixed(2, 1, [2, 0, 0, 0, 0]); // two ALUs
 const shift: Row = ({ ps }) => cost(1, ps(2, 3), ALU);
 const shift32: Row = ({ ps }) => cost(2, ps(3, 4), ALU);
 const shiftAlt = fixed(1, 3, ALU);
