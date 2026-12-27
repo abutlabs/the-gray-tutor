@@ -340,7 +340,8 @@ Every instruction has a row with three things, its recipe card:
   `move_reg` takes 0: the CPU just relabels a register, no work at all.
 - **ď, decode slots**: how much decoding it needs, from 1 to 4.
 - **x̌, execution units**: which parts of the CPU it occupies while it runs. There are five
-  kinds: ALU, load, store, multiply and divide. A load needs an ALU and a load unit.
+  kinds: ALU, load, store, multiply and divide. A load needs an ALU and a load unit, and
+  `trailing_zero_bits` is the only instruction that needs two ALUs.
 
 Some rows depend on more than the instruction's name, through three functions:
 
@@ -398,6 +399,8 @@ test("a row from the GP's table: add_64 is 1 cycle, and 1 or 2 decode slots", ()
   assert.deepEqual(add, { cycles: 1, slots: 2, units: [1, 0, 0, 0, 0] });
   const addInPlace: Cost = costOf([200, 0x10, 0]); // r0 = r0 + r1: writes a register it reads
   assert.equal(addInPlace.slots, 1);
+  const zeros: Cost = costOf([105, 0x10]); // trailing_zero_bits_64: the one row with two ALUs
+  assert.deepEqual(zeros, { cycles: 2, slots: 1, units: [2, 0, 0, 0, 0] });
 });
 
 test("memory is slow: a load or a store takes 25 cycles, and a load unit or a store unit", () => {
@@ -487,7 +490,7 @@ const fixed = (c: number, s: number, u: Units): Row => () => cost(c, s, u);
 const simple: Row = ({ p }) => cost(1, p(1, 2), ALU);
 const simple32: Row = ({ p }) => cost(2, p(2, 3), ALU);
 const trivial = fixed(1, 1, ALU);
-const trivial2 = fixed(2, 1, ALU);
+const trivial2 = fixed(2, 1, [2, 0, 0, 0, 0]); // two ALUs
 const shift: Row = ({ ps }) => cost(1, ps(2, 3), ALU);
 const shift32: Row = ({ ps }) => cost(2, ps(3, 4), ALU);
 const shiftAlt = fixed(1, 3, ALU);
@@ -710,7 +713,7 @@ has the sheet.
 let inst_cost ~(branch : int) (i : instruction) : cost =
   let alu3 = c 1 (overlap 1 2 i) u_alu and alu3_32 = c 2 (overlap 2 3 i) u_alu in
   let alu2 = c 1 (overlap 1 2 i) u_alu and alu2_32 = c 2 (overlap 2 3 i) u_alu in
-  let triv1 = c 1 1 u_alu and triv2 = c 2 1 u_alu in
+  let triv1 = c 1 1 u_alu and triv2 = c 2 1 { u0 with alu = 2 } in
   let shifts = c 1 (overlap_shift 2 3 i) u_alu and shifts_32 = c 2 (overlap_shift 3 4 i) u_alu in
 ```
 
